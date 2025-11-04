@@ -59,7 +59,13 @@ class Field {
     }
     return null;
   }
+  previousPosition() {
+    const { x, y } = this.playerPosition;
+    this.field[y][x] = fieldCharacter;
+  }
+
   move(direction) {
+    this.previousPosition();
     if (direction === "w") {
       this.playerPosition.y -= 1;
     } else if (direction === "s") {
@@ -85,7 +91,7 @@ class Field {
       console.log("Congratulations! You found your hat.");
       return false;
     } else {
-      this.field[y][x] = pathCharacter;
+      this.field[y][x] = pathCharacter; //update player position
       return true;
     }
   }
