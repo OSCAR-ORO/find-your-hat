@@ -91,7 +91,7 @@ class Field {
       console.log("Congratulations! You found your hat.");
       return false;
     } else {
-      this.field[y][x] = pathCharacter; //update player position
+      this.field[y][x] = pathCharacter; 
       return true;
     }
   }
